@@ -1,0 +1,24 @@
+<div class="dashboard-container">
+  <div class="header">
+    <h1>Dashboard</h1>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </div>
+
+  <div *ngIf="loading" class="loader">
+    <div class="spinner"></div>
+    <p>Loading users...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !loading" class="error-container">
+    <p class="error-message">{{ errorMessage }}</p>
+    <button (click)="retry()" class="retry-btn">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage" class="users-grid">
+    <div *ngFor="let user of users" class="user-card">
+      <img [src]="user.avatar" [alt]="user.first_name" />
+      <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+      <p>{{ user.email }}</p>
+    </div>
+  </div>
+</div>
